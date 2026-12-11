@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Admin {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("admins")
+}
+
+model Employee {
+  id                String         @id @default(uuid()) @db.Uuid
+  fullName          String         @map("full_name")
+  slug              String         @unique
+  designation       String
+  department        String
+  email             String
+  phone             String
+  whatsapp          String?
+  linkedinUrl       String?        @map("linkedin_url")
+  website           String?
+  officeAddress     String?        @map("office_address")
+  additionalContact String?        @map("additional_contact")
+  profilePhoto      String?        @map("profile_photo")
+  status            EmployeeStatus @default(ACTIVE)
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("employees")
+}
