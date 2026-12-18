@@ -1,5 +1,6 @@
-import logo from '../assets/averox-logo.png';
+import logoBlack from '../assets/averox-logo-black.png';
+import logoWhite from '../assets/averox-logo-white.png';
 
-export default function Logo({ className = 'logo' }) {
-  return <img src={logo} alt="Averox" className={className} />;
+export default function Logo({ className = 'logo', tone = 'dark' }) {
+  return <img src={tone === 'light' ? logoWhite : logoBlack} alt="Averox" className={className} />;
 }

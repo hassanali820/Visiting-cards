@@ -14,11 +14,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const logoPath = path.join(__dirname, '../../assets/averox-logo.png');
 
 let cachedLogo;
+let logoRatio = 178 / 1260;
 
 function logoDataUrl() {
   if (cachedLogo !== undefined) return cachedLogo;
   try {
     const buffer = fs.readFileSync(logoPath);
+    const width = buffer.readUInt32BE(16);
+    const height = buffer.readUInt32BE(20);
+    if (width > 0 && height > 0) logoRatio = height / width;
     cachedLogo = `data:image/png;base64,${buffer.toString('base64')}`;
   } catch (error) {
     console.error('Averox logo could not be read for the business card PDF.');
@@ -42,7 +46,7 @@ function paintPage(doc) {
 
 function drawLogo(doc, x, y, width) {
   const logo = logoDataUrl();
-  const height = width * (195 / 1278);
+  const height = width * logoRatio;
   if (!logo) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);

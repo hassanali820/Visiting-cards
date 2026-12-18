@@ -27,7 +27,7 @@ export default function AdminLayout() {
       {open && <button className="backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />}
       <aside className={open ? 'sidebar open' : 'sidebar'}>
         <div className="brand-plate">
-          <Logo className="sidebar-logo" />
+          <Logo className="sidebar-logo" tone="light" />
         </div>
         <p className="side-kicker">Digital cards</p>
         <nav className="side-nav" onClick={() => setOpen(false)}>

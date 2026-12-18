@@ -108,7 +108,11 @@ abbr { text-decoration: none; color: var(--brand-deep); }
   display: grid;
   gap: 14px;
 }
-.login-logo, .public-logo { width: min(210px, 70%); height: auto; }
+.login-logo, .public-logo {
+  width: min(220px, 78%);
+  height: auto;
+  align-self: start;
+}
 .login-card h1 { font-size: 1.55rem; }
 .login-card p, .home-card p { color: var(--muted); }
 
@@ -233,7 +237,7 @@ abbr { text-decoration: none; color: var(--brand-deep); }
   background: rgba(6, 9, 18, 0.45);
   z-index: 30;
 }
-.brand-plate { background: white; border-radius: 12px; padding: 10px 12px; }
+.brand-plate { background: transparent; border-radius: 12px; padding: 2px 2px 8px; }
 .sidebar-logo { width: 100%; height: auto; display: block; }
 .side-kicker {
   margin: 14px 8px 4px;
@@ -264,7 +268,7 @@ abbr { text-decoration: none; color: var(--brand-deep); }
   background: white;
   border-bottom: 1px solid var(--line);
 }
-.mobile-logo { width: 140px; height: auto; }
+.mobile-logo { width: 148px; height: auto; }
 .admin-main { padding: 24px 16px 48px; max-width: 1120px; }
 
 .page-header {
